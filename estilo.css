@@ -104,6 +104,8 @@ button { cursor: pointer; }
 }
 
 .btn-icone:hover { background: rgba(255, 243, 220, 0.12); border-color: var(--borda-forte); }
+/* O cadeado do dono fica por último, no canto superior direito. */
+#btn-dono { order: 9; }
 .btn-icone:active { transform: scale(0.96); }
 .btn-icone svg { width: 22px; height: 22px; }
 
@@ -181,14 +183,14 @@ button { cursor: pointer; }
   isolation: isolate;
 }
 
-.hero-fundo { position: absolute; inset: 0; z-index: -2; background: var(--fundo-2) url('assets/hero.jpg') center / cover no-repeat; }
+.hero-fundo { position: absolute; inset: 0; z-index: -2; background: var(--fundo-2) url('assets/capa.jpg') center / cover no-repeat; }
 
 .hero-fundo::after {
   content: '';
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(120% 90% at 50% 30%, rgba(23, 10, 17, 0.35), rgba(23, 10, 17, 0.88) 75%),
+    radial-gradient(120% 90% at 50% 30%, rgba(23, 10, 17, 0.3), rgba(23, 10, 17, 0.84) 78%),
     linear-gradient(180deg, rgba(23, 10, 17, 0.55), rgba(23, 10, 17, 0.2) 40%, var(--fundo));
 }
 
@@ -575,6 +577,46 @@ a.pilula:hover { border-color: var(--borda-forte); color: var(--ouro-claro); }
 .linha-cat input { flex: 1; min-width: 0; padding: 9px 12px; border-radius: 12px; border: 1px solid var(--borda); background: var(--fundo); outline: none; }
 .linha-cat input:focus { border-color: var(--borda-forte); }
 
+/* ---------- Complementos ---------- */
+
+.grupos { display: grid; gap: 12px; }
+
+.grupo { display: grid; gap: 8px; padding: 12px; border-radius: 14px; border: 1px solid var(--borda); background: var(--cartao); }
+
+.grupo-cab { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.grupo-cab h3 { font-size: 1rem; color: var(--ouro-claro); }
+.grupo-cab span { font-size: 0.78rem; color: var(--suave); text-align: right; }
+
+.opcao {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--borda);
+  background: rgba(255, 243, 220, 0.04);
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+.opcao:hover { border-color: var(--borda-forte); }
+.opcao.marcada { border-color: var(--rosa); background: rgba(232, 51, 109, 0.14); }
+.opcao input { width: 18px; height: 18px; flex: none; accent-color: var(--rosa); }
+.opcao .nome { flex: 1; }
+.opcao b { color: var(--ouro-claro); white-space: nowrap; }
+
+/* Painel do dono: editor de complementos da categoria */
+
+.comp { display: grid; gap: 8px; margin: 6px 0 12px; padding: 12px; border-radius: 12px; border: 1px dashed var(--borda-forte); background: rgba(255, 243, 220, 0.03); }
+.comp h4 { margin: 0; font-family: var(--serif); font-size: 0.98rem; color: var(--ouro-claro); }
+.comp .ajuda { color: var(--suave); font-size: 0.8rem; }
+.comp input { padding: 8px 10px; border-radius: 10px; border: 1px solid var(--borda); background: var(--fundo); outline: none; min-width: 0; width: 100%; }
+.comp input:focus { border-color: var(--borda-forte); }
+.comp .check { display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; color: var(--suave); white-space: nowrap; }
+.comp .check input { width: auto; accent-color: var(--rosa); }
+.comp .linha { display: grid; grid-template-columns: 1.5fr 76px auto auto; gap: 8px; align-items: center; }
+.comp .linha .opcoes { grid-column: 1 / -1; }
+.cat-bloco { display: grid; gap: 6px; padding: 10px; border-radius: 12px; border: 1px solid var(--borda); background: rgba(255, 243, 220, 0.03); }
+
 /* ---------- Aviso rápido ---------- */
 
 .aviso {
@@ -607,6 +649,8 @@ a.pilula:hover { border-color: var(--borda-forte); color: var(--ouro-claro); }
   .cardapio { padding: 22px 12px 60px; }
   .grade { grid-template-columns: 1fr; }
   .duas, .tres { grid-template-columns: 1fr; }
+  .comp .linha { grid-template-columns: 1fr 76px; }
+  .comp .linha .check, .comp .linha .btn { grid-column: span 1; }
   .modal { padding: 10px; align-items: end; }
   .modal-caixa { max-height: 94vh; border-radius: 20px 20px 14px 14px; }
   .gaveta { width: 100vw; }
