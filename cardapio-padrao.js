@@ -2,17 +2,20 @@
 window.CARDAPIO_PADRAO = {
   config: {
     nome: 'Casa do Sorvete',
-    instagram: 'casadosorvete',
+    instagram: '__casadosorvete',
     whatsapp: '',
     endereco: '',
     horario: '',
     aviso: '',
   },
   categorias: [
-    { id: 'potes', nome: 'Potes' },
-    { id: 'picolés', nome: 'Picolés' },
-    { id: 'combos', nome: 'Combos' },
-    { id: 'bebidas', nome: 'Bebidas' },
+    { id: 'potes', nome: 'Potes', complementos: [
+      { id: 'sabores', nome: 'Sabores', max: 2, obrigatorio: true, opcoes: [{ nome: 'Morango', preco: 0 }, { nome: 'Chocolate', preco: 0 }, { nome: 'Creme', preco: 0 }, { nome: 'Flocos', preco: 0 }, { nome: 'Doce de leite', preco: 0 }] },
+      { id: 'calda', nome: 'Calda', max: 1, obrigatorio: false, opcoes: [{ nome: 'Chocolate', preco: 3 }, { nome: 'Morango', preco: 3 }, { nome: 'Caramelo', preco: 3 }] },
+    ] },
+    { id: 'picolés', nome: 'Picolés', complementos: [] },
+    { id: 'combos', nome: 'Combos', complementos: [] },
+    { id: 'bebidas', nome: 'Bebidas', complementos: [] },
   ],
   itens: [
     { id: 'pote-1l', nome: 'Pote 1 Litro', descricao: 'Escolha até 2 sabores no pedido.', preco: 0, categoria: 'potes', disponivel: true, destaque: true,
